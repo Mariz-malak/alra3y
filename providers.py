@@ -1,10 +1,19 @@
 """Model provider factory using Google Gemini (High Free Limit)."""
 from __future__ import annotations
 
+import os
+import streamlit as st
 from langchain_core.embeddings import Embeddings
 from langchain_core.language_models.chat_models import BaseChatModel
 
-GEMINI_API_KEY = "AQ.Ab8RN6K8fm3LWFqtHNqaZNIzszyMEFz0CHRnud7XKTb6FeCF-Q"
+
+def _get_api_key() -> str:
+    try:
+        if "GEMINI_API_KEY" in st.secrets:
+            return st.secrets["GEMINI_API_KEY"]
+    except Exception:
+        pass
+    return os.getenv("GEMINI_API_KEY", "")
 
 
 def provider() -> str:
@@ -12,8 +21,8 @@ def provider() -> str:
 
 
 def validate_configuration() -> str | None:
-    if not GEMINI_API_KEY or GEMINI_API_KEY == "AIzaSy...":
-        return "Please paste your Gemini API key inside GEMINI_API_KEY in providers.py."
+    if not _get_api_key():
+        return "Please add GEMINI_API_KEY to Streamlit Secrets (or your .env file)."
     return None
 
 
@@ -25,7 +34,7 @@ def get_chat_model() -> BaseChatModel:
     from langchain_google_genai import ChatGoogleGenerativeAI
     return ChatGoogleGenerativeAI(
         model="gemini-2.5-flash",
-        google_api_key=GEMINI_API_KEY,
+        google_api_key=_get_api_key(),
         vertexai=True,
         temperature=0.0,
     )
