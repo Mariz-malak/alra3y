@@ -4,7 +4,7 @@ from __future__ import annotations
 from langchain_core.embeddings import Embeddings
 from langchain_core.language_models.chat_models import BaseChatModel
 
-GEMINI_API_KEY = "AQ.Ab8RN6K8fm3LWFqtHNqaZNIzszyMEFz0CHRnud7XKTb6FeCF-Q"  
+GEMINI_API_KEY = "AQ.Ab8RN6K8fm3LWFqtHNqaZNIzszyMEFz0CHRnud7XKTb6FeCF-Q"
 
 
 def provider() -> str:
@@ -18,14 +18,15 @@ def validate_configuration() -> str | None:
 
 
 def describe() -> str:
-    return "Google Gemini · gemini-2.5-flash / all-MiniLM-L6-v2"
+    return "Google Gemini · gemini-2.5-flash / multilingual-e5-base"
 
 
 def get_chat_model() -> BaseChatModel:
     from langchain_google_genai import ChatGoogleGenerativeAI
     return ChatGoogleGenerativeAI(
-        model="gemini-3.5-flash-lite",
+        model="gemini-2.5-flash",
         google_api_key=GEMINI_API_KEY,
+        vertexai=True,
         temperature=0.0,
     )
 
