@@ -15,5 +15,5 @@ python-dotenv==1.0.1
 # Ollama (chat + embeddings):
 # langchain-ollama==0.2.0
 # HuggingFace (local embeddings / hosted chat):
-# langchain-huggingface==0.1.2
-# sentence-transformers==3.3.1
+ langchain-huggingface==0.1.2
+ sentence-transformers==3.3.1
