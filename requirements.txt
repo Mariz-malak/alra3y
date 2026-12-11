@@ -11,10 +11,7 @@ pymupdf==1.24.14
 numpy==1.26.4
 python-dotenv==1.0.1
 
-# --- Optional: free local models (uncomment what you need) ---
-# Ollama (chat + embeddings):
-# langchain-ollama==0.2.0
-# HuggingFace (local embeddings / hosted chat):
- langchain-huggingface==0.1.2
- sentence-transformers==3.3.1
-langchain-google-genai==2.1.5
+# --- HuggingFace & Gemini ---
+langchain-huggingface==0.1.2
+sentence-transformers==3.3.1
+langchain-google-genai==2.0.5
